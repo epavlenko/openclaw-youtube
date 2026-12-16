@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.js.map
+*.d.ts.map
+
+# Secrets
+.env
+token.json
+client_secret.json
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Personal identities stay outside the repository (see identitiesDir)
+identities/*
+!identities/example.txt
+
+# Local agent settings
+.claude/

@@ -1,0 +1,109 @@
+{
+  "id": "openclaw-youtube",
+  "name": "YouTube Comments",
+  "description": "YouTube comment moderation: list, get, delete and moderate comments, and draft AI replies that a person approves before anything is posted.",
+  "version": "0.3.0",
+  "skills": [
+    "skills/youtube-comments"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "channelId": {
+        "type": "string",
+        "description": "YouTube channel ID to manage comments for"
+      },
+      "channelIdentity": {
+        "type": "string",
+        "default": "example",
+        "description": "Identity used by default when drafting replies"
+      },
+      "identitiesDir": {
+        "type": "string",
+        "description": "Directory with your own identity files, kept outside the repository (default: the bundled identities/)"
+      },
+      "aiDisclosure": {
+        "type": "string",
+        "default": "(AI-assisted reply)",
+        "description": "Text appended to every reply. An empty string turns it off."
+      },
+      "videoIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Specific video IDs to monitor (overrides maxRecentVideos when set)"
+      },
+      "maxRecentVideos": {
+        "type": "number",
+        "default": 5,
+        "description": "Number of recent videos to check for comments"
+      },
+      "maxCommentsPerVideo": {
+        "type": "number",
+        "default": 50,
+        "description": "Maximum comments to fetch per video (max 100)"
+      },
+      "maxCommentAgeDays": {
+        "type": "number",
+        "default": 7,
+        "description": "Ignore comments older than this many days"
+      },
+      "minCommentLength": {
+        "type": "number",
+        "default": 3,
+        "description": "Skip comments shorter than this (likely spam or emoji-only)"
+      },
+      "oauthCredentialsPath": {
+        "type": "string",
+        "description": "Path to Google OAuth client_secret.json file"
+      },
+      "oauthTokenPath": {
+        "type": "string",
+        "description": "Path to store/load OAuth token.json (default: ~/.openclaw/data/openclaw-youtube/token.json)"
+      },
+      "geminiApiKey": {
+        "type": "string",
+        "description": "Optional Gemini API key for direct reply generation. If not set, uses the OpenClaw connected model."
+      },
+      "geminiModel": {
+        "type": "string",
+        "default": "gemini-2.0-flash",
+        "description": "Gemini model to use when geminiApiKey is set"
+      },
+      "pollIntervalMinutes": {
+        "type": "number",
+        "default": 120,
+        "description": "How often (minutes) the background service checks for new comments. Set 0 to disable."
+      }
+    },
+    "required": []
+  },
+  "uiHints": {
+    "channelId": {
+      "label": "YouTube Channel ID",
+      "placeholder": "UCxxxxxxxxxxxxxxxx"
+    },
+    "channelIdentity": {
+      "label": "Channel Identity",
+      "placeholder": "example"
+    },
+    "oauthCredentialsPath": {
+      "label": "OAuth Credentials Path",
+      "placeholder": "/path/to/client_secret.json"
+    },
+    "geminiApiKey": {
+      "label": "Gemini API Key (optional)",
+      "sensitive": true
+    },
+    "identitiesDir": {
+      "label": "Identities Directory",
+      "placeholder": "~/.openclaw/youtube-identities"
+    },
+    "aiDisclosure": {
+      "label": "AI Disclosure",
+      "placeholder": "(AI-assisted reply)"
+    }
+  }
+}

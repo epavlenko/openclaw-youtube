@@ -1,0 +1,40 @@
+{
+  "name": "openclaw-youtube",
+  "version": "0.3.0",
+  "description": "OpenClaw plugin for YouTube comments: AI drafts replies, a person approves each one before it is posted",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "openclaw": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "openclaw",
+    "youtube",
+    "comments",
+    "moderation",
+    "human-in-the-loop",
+    "ai-assistant"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  },
+  "optionalDependencies": {
+    "@google/generative-ai": "^0.24.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "@types/node": "^22.0.0"
+  }
+}
